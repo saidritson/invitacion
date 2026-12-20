@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Invitación · Mi Cumple 22 · El Deshuesadero</title>
+  <meta name="description" content="Estás invitado a celebrar mi cumpleaños número 22 en El Deshuesadero. Confirma tu asistencia y la de tus acompañantes." />
+  <meta name="theme-color" content="#0e0b16" />
+  <!-- Vista previa bonita al compartir el enlace por WhatsApp / redes -->
+  <meta property="og:title" content="¡Estás invitado a mi Cumple 22! · El Deshuesadero" />
+  <meta property="og:description" content="Consulta la ubicación y confirma tu asistencia con tu nombre completo. ¡Me alegraría mucho verte ahí!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_MX" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="¡Estás invitado a mi Cumple 22!" />
+  <meta name="twitter:description" content="Ubicación en El Deshuesadero y confirmación de asistencia en tiempo real." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <canvas id="spark-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-3" aria-hidden="true"></div>
+
+  <!-- Navegación rápida flotante al hacer scroll -->
+  <nav id="floating-nav" class="floating-nav" aria-label="Navegación rápida">
+    <span class="nav-brand" aria-hidden="true">22</span>
+    <a href="#inicio" data-section="inicio" class="is-active">Inicio</a>
+    <a href="#ubicacion" data-section="ubicacion">Ubicación</a>
+    <a href="#confirmar" data-section="confirmar">Confirmar</a>
+  </nav>
+
+  <!-- Aviso obligatorio al entrar -->
+  <div id="welcome-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="welcome-modal-title">
+    <div class="modal-card">
+      <div class="modal-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+      </div>
+      <span class="modal-badge">Aviso importante</span>
+      <h2 id="welcome-modal-title">Por favor usa tu nombre completo</h2>
+      <p>
+        Al confirmar tu asistencia, escribe tu <strong>nombre y apellido real</strong> (y el de cada acompañante).
+        <strong>Nada de usernames, apodos, iniciales ni cuentas de redes sociales</strong>, así podré llevarte bien en la lista.
+      </p>
+      <div class="example-box">
+        <div class="example-item good">
+          <span class="example-label">✓ Correcto</span>
+          <span>Carlos Mendoza Ruiz</span>
+        </div>
+        <div class="example-item bad">
+          <span class="example-label">✕ Evitar</span>
+          <span>@carlos22, Carlitos, C.M.</span>
+        </div>
+      </div>
+      <button id="modal-accept-btn" type="button" class="btn btn-primary btn-block">
+        Entendido, ver invitación
+      </button>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <header id="inicio" class="hero">
+      <div class="container">
+        <div class="eyebrow hero-anim hero-delay-1">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2l2.6 6.2L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.4-.8L12 2z"></path>
+          </svg>
+          Estás cordialmente invitado
+        </div>
+
+        <div class="hero-number-wrap hero-anim hero-delay-2">
+          <p class="hero-number" id="hero-age">22</p>
+        </div>
+
+        <h1 class="hero-title hero-anim hero-delay-3" id="hero-title">Mi Cumple 22</h1>
+        <p class="hero-subtitle hero-anim hero-delay-4" id="hero-subtitle">
+          Una noche para brindar, reír y celebrar juntos un año más.
+        </p>
+
+        <div class="hero-actions hero-anim hero-delay-5">
+          <a href="#confirmar" class="btn btn-primary btn-pulse">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            Confirmar asistencia
+          </a>
+          <a href="#ubicacion" class="btn btn-secondary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Ver ubicación
+          </a>
+        </div>
+
+        <div class="details-grid hero-anim hero-delay-6">
+          <div class="detail-pill">
+            <span class="detail-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </span>
+            <div class="detail-pill-text">
+              <span class="detail-label">Lugar</span>
+              <span class="detail-value" id="detail-venue">El Deshuesadero</span>
+            </div>
+          </div>
+
+          <div class="detail-pill">
+            <span class="detail-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </span>
+            <div class="detail-pill-text">
+              <span class="detail-label">Fecha</span>
+              <span class="detail-value" id="detail-date">Fecha por confirmar</span>
+            </div>
+          </div>
+
+          <div class="detail-pill">
+            <span class="detail-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </span>
+            <div class="detail-pill-text">
+              <span class="detail-label">Hora</span>
+              <span class="detail-value" id="detail-time">Horario por confirmar</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="#ubicacion" class="scroll-cue hero-anim hero-delay-6" aria-label="Bajar a la ubicación">
+          <span>Desliza</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- Ubicación -->
+    <section id="ubicacion" class="section">
+      <div class="container">
+        <div class="card reveal">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Dirección del lugar</span>
+              <h2 class="section-title">¿Dónde nos vemos?</h2>
+              <p class="section-desc">Usa el mapa interactivo para llegar sin problema.</p>
+            </div>
+          </div>
+
+          <div class="map-meta">
+            <div>
+              <p class="venue-name" id="map-venue-name">El Deshuesadero</p>
+              <p class="venue-sub" id="map-venue-city">Ciudad Obregón, Sonora</p>
+            </div>
+            <div class="map-actions">
+              <a
+                id="open-maps-link"
+                href="https://www.google.com/maps/search/?api=1&query=27.48306163535057,-109.94272132582653"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                Abrir en Google Maps
+              </a>
+              <button id="copy-location-btn" type="button" class="btn btn-secondary">
+                Copiar dirección
+              </button>
+            </div>
+          </div>
+
+          <div class="map-frame-wrap">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3539.556555430963!2d-109.94272132582653!3d27.48306163535057!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x86c815d16c89c619%3A0x7f558749124e918c!2sEl%20Deshuesadero!5e0!3m2!1sen!2smx!4v1797799035802!5m2!1sen!2smx"
+              width="600"
+              height="450"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              title="Ubicación de El Deshuesadero en Google Maps"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Confirmación RSVP -->
+    <section id="confirmar" class="section">
+      <div class="container">
+        <div class="card reveal">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">RSVP en tiempo real</span>
+              <h2 class="section-title">Confirma tu asistencia</h2>
+              <p class="section-desc">Indica cuántas personas irán contigo y escribe el nombre completo de cada una.</p>
+            </div>
+            <div class="live-pill" id="live-counter-pill" aria-live="polite">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="live-counter-text">0 confirmados</span>
+            </div>
+          </div>
+
+          <div id="rsvp-form-view">
+            <div class="notice-banner" role="note">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              <div>
+                <strong>Recordatorio:</strong> escribe solo <strong>nombres completos reales</strong> (nombre y apellido). No pongas usernames (<code>@usuario</code>), apodos ni iniciales.
+              </div>
+            </div>
+
+            <form id="rsvp-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="guest-count">¿Cuántas personas irán (incluyéndote)?</label>
+                <div class="stepper-row">
+                  <div class="stepper" role="group" aria-label="Selector de cantidad de personas">
+                    <button type="button" class="stepper-btn" id="count-minus" aria-label="Disminuir personas">−</button>
+                    <input
+                      type="number"
+                      id="guest-count"
+                      name="guestCount"
+                      class="stepper-input"
+                      min="1"
+                      max="15"
+                      value="1"
+                      inputmode="numeric"
+                      aria-label="Cantidad de personas"
+                    />
+                    <button type="button" class="stepper-btn" id="count-plus" aria-label="Aumentar personas">+</button>
+                  </div>
+                  <span class="stepper-caption" id="count-caption">Solo tú (1 persona)</span>
+                </div>
+              </div>
+
+              <div class="guests-grid" id="guests-container"></div>
+
+              <div class="form-group">
+                <label class="form-label" for="guest-note">Nota o comentario (opcional)</label>
+                <textarea
+                  id="guest-note"
+                  name="note"
+                  class="input"
+                  maxlength="240"
+                  placeholder="Ej: Llegamos un poco más tarde, ¡qué emoción!"
+                ></textarea>
+              </div>
+
+              <div id="form-global-error" class="form-global-error hidden" role="alert"></div>
+
+              <button type="submit" id="submit-btn" class="btn btn-primary btn-block">
+                <span id="submit-btn-text">Confirmar asistencia</span>
+              </button>
+
+              <p class="submit-note" id="sync-mode-note">
+                Al confirmar, tu registro se guarda automáticamente en la lista Excel en tiempo real.
+              </p>
+            </form>
+          </div>
+
+          <!-- Estado de éxito -->
+          <div id="rsvp-success-view" class="success-panel hidden" aria-live="polite">
+            <div class="success-icon" aria-hidden="true">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <h3>¡Confirmación registrada!</h3>
+            <p id="success-message">Ya quedaste anotado en la lista de Excel en tiempo real. ¡Nos vemos ahí!</p>
+            <div class="folio-chip" id="success-folio">Folio: C22-001</div>
+            <ul class="confirmed-names-list" id="success-names-list"></ul>
+            <div class="success-actions">
+              <button type="button" id="register-another-btn" class="btn btn-secondary">
+                Confirmar más personas
+              </button>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=27.48306163535057,-109.94272132582653"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                Abrir ubicación
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mensaje final -->
+    <section class="section">
+      <div class="container">
+        <div class="closing-card reveal reveal-scale">
+          <span class="section-kicker">Te espero</span>
+          <h2>Me alegraría mucho verte ahí</h2>
+          <p>
+            De verdad significaría muchísimo celebrar mis 22 contigo en <strong>El Deshuesadero</strong>.
+            ¡Gracias por tomarte el tiempo de confirmar y acompañarme en este día tan especial!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cuenta regresiva -->
+    <section id="cuenta-regresiva" class="section">
+      <div class="container">
+        <div class="countdown-card reveal">
+          <span class="section-kicker">Cuenta regresiva</span>
+          <h2 class="countdown-title">Falta muy poco para celebrar</h2>
+          <p class="countdown-date-label" id="countdown-target-label">Rumbo al 21 de febrero de 2027</p>
+
+          <div class="countdown-grid" id="countdown-grid" role="timer" aria-live="off" aria-label="Tiempo restante para el 21 de febrero">
+            <div class="countdown-unit">
+              <span class="countdown-num" id="cd-days">00</span>
+              <span class="countdown-label">Días</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="countdown-num" id="cd-hours">00</span>
+              <span class="countdown-label">Horas</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="countdown-num" id="cd-minutes">00</span>
+              <span class="countdown-label">Minutos</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="countdown-num" id="cd-seconds">00</span>
+              <span class="countdown-label">Segundos</span>
+            </div>
+          </div>
+
+          <div id="countdown-done" class="countdown-done hidden">
+            ¡Llegó el día! ¡Feliz Cumple 22!
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer reveal">
+    <div class="container">
+      <p>Cumpleaños 22 · El Deshuesadero · Ciudad Obregón, Sonora</p>
+      <div class="footer-links">
+        <a href="#ubicacion" class="footer-link">Ver mapa</a>
+        <a href="#confirmar" class="footer-link">Confirmar</a>
+        <a href="admin.html" class="footer-link" id="admin-link">Panel del anfitrión (Excel en vivo)</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/client-xlsx.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
