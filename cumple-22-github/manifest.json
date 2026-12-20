@@ -1,0 +1,16 @@
+{
+  "name": "Invitación · Mi Cumple 22",
+  "short_name": "Cumple 22",
+  "description": "Invitación para mi cumpleaños número 22 en El Deshuesadero.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0e0b16",
+  "theme_color": "#0e0b16",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
